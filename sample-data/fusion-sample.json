@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "type": "OSINT",
+      "title": "Open-source logistics chatter spike",
+      "description": "Regional social monitoring captured a coordinated increase in logistics-related posts around the industrial rail spur.",
+      "source": "Social OSINT Collector",
+      "sourceUri": "sample://json/logistics-chatter",
+      "confidence": 0.63,
+      "tags": ["social", "logistics", "rail"],
+      "observedAt": "2026-04-16T14:30:00Z",
+      "latitude": 25.2867,
+      "longitude": 51.5333,
+      "place": "Doha industrial rail spur"
+    },
+    {
+      "type": "HUMINT",
+      "title": "Fuel depot access change",
+      "description": "Source reports new access controls at the south fuel depot gate and increased night-shift activity.",
+      "source": "Source Echo",
+      "sourceUri": "sample://json/fuel-depot-access",
+      "confidence": 0.76,
+      "tags": "fuel;access-control;night-activity",
+      "observedAt": "2026-04-18T19:10:00Z",
+      "latitude": 29.3759,
+      "longitude": 47.9774,
+      "place": "Shuwaikh fuel depot"
+    },
+    {
+      "type": "IMINT",
+      "title": "Temporary antenna array",
+      "description": "Image review identifies a temporary antenna array on a rooftop adjacent to a known switching facility.",
+      "source": "Tactical Imagery Review",
+      "sourceUri": "sample://json/antenna-array",
+      "confidence": 0.82,
+      "tags": ["antenna", "communications", "rooftop"],
+      "observedAt": "2026-04-19T06:25:00Z",
+      "latitude": 33.3152,
+      "longitude": 44.3661,
+      "place": "Baghdad switching facility",
+      "image_url": "/uploads/images/observation-alpha.jpg"
+    }
+  ]
+}
+

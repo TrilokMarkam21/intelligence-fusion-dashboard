@@ -1,0 +1,5 @@
+type,title,description,source,sourceUri,confidence,tags,observedAt,latitude,longitude,place,image_url
+OSINT,Jebel Ali AIS anomaly,"Commercial AIS scrape reports a loitering cargo vessel near container berths with repeated identity gaps.",Maritime OSINT,sample://csv/jebel-ali-ais,0.84,"maritime;ais;port",2026-04-18T08:20:00Z,25.0068,55.0611,Jebel Ali Port,
+HUMINT,Border crossing convoy report,"Local reporting indicates three covered trucks crossed the service road checkpoint before dawn.",Field Team Bravo,sample://csv/border-convoy,0.71,"convoy;checkpoint;logistics",2026-04-17T23:45:00Z,32.1171,36.0880,Ruweished Corridor,
+IMINT,Storage yard vehicle buildup,"Overhead imagery flags an unusual concentration of utility vehicles near the north storage yard.",Imagery Cell,sample://csv/storage-yard,0.89,"vehicle;yard;imint",2026-04-19T10:05:00Z,24.4672,54.6081,Khalifa Industrial Zone,/uploads/images/satellite-yard.jpeg
+

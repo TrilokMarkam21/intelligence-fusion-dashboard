@@ -1,0 +1,119 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(78, 205, 196, 0.08), rgba(78, 205, 196, 0) 260px),
+    #101414;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.leaflet-container {
+  background: #101414;
+  color: #101414;
+}
+
+.leaflet-control-layers,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #171d1b;
+  color: #eef6f2;
+  border: 1px solid rgba(238, 246, 242, 0.12);
+}
+
+.leaflet-popup-content {
+  margin: 12px;
+}
+
+.fusion-marker {
+  border: 0;
+  background: transparent;
+}
+
+.fusion-marker span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #eef6f2;
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(78, 205, 196, 0.24);
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: rgba(244, 184, 96, 0.9);
+  color: #101414;
+  font-weight: 900;
+}
+
+.metadata-block {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 320px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #0c0f0e;
+  border: 1px solid rgba(238, 246, 242, 0.08);
+  color: #cfe3dc;
+  font-size: 0.82rem;
+}
+
+.dropzone {
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px dashed rgba(78, 205, 196, 0.65);
+  background: rgba(78, 205, 196, 0.06);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.dropzone-active {
+  border-color: #f4b860;
+  background: rgba(244, 184, 96, 0.1);
+}
+
+.stream-row {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(238, 246, 242, 0.06);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.stream-row:hover {
+  background: rgba(78, 205, 196, 0.08);
+  border-color: rgba(78, 205, 196, 0.38);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 680px) {
+  .leaflet-control-layers {
+    font-size: 0.78rem;
+  }
+}
+
