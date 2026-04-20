@@ -7,6 +7,17 @@ export const notFound = (req, _res, next) => {
 };
 
 export const errorHandler = (error, _req, res, _next) => {
+  if (error.name === 'ZodError') {
+    res.status(400).json({
+      message: 'Validation failed',
+      details: error.errors.map((issue) => ({
+        path: issue.path.join('.'),
+        message: issue.message
+      }))
+    });
+    return;
+  }
+
   const statusCode = error.statusCode || error.status || 500;
 
   if (statusCode >= 500) {
@@ -19,4 +30,3 @@ export const errorHandler = (error, _req, res, _next) => {
     stack: env.nodeEnv === 'development' ? error.stack : undefined
   });
 };
-

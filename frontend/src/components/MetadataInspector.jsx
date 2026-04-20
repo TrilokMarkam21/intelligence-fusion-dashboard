@@ -44,7 +44,7 @@ export const MetadataInspector = () => {
             <Stack direction="row" spacing={1} alignItems="center">
               <LocationOn color="primary" />
               <Typography variant="body2">
-                {selectedItem.location?.place || 'Unlabeled location'} · {selectedItem.location?.coordinates?.[1]?.toFixed(4)},{' '}
+                {selectedItem.location?.place || 'Unlabeled location'} - {selectedItem.location?.coordinates?.[1]?.toFixed(4)},{' '}
                 {selectedItem.location?.coordinates?.[0]?.toFixed(4)}
               </Typography>
             </Stack>

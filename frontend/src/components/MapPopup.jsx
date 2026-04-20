@@ -25,7 +25,7 @@ export const MapPopup = ({ item, onInspect }) => (
     </Typography>
     <Divider sx={{ my: 1 }} />
     <Typography variant="caption" color="text.secondary">
-      {item.observedAt ? format(new Date(item.observedAt), 'PPp') : 'Unknown time'} • {item.source}
+      {item.observedAt ? format(new Date(item.observedAt), 'PPp') : 'Unknown time'} - {item.source}
     </Typography>
     <Button fullWidth size="small" variant="contained" sx={{ mt: 1.2 }} onClick={onInspect}>
       Inspect Metadata

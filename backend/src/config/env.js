@@ -20,6 +20,11 @@ export const env = {
   corsOrigins: normalizeOriginList(process.env.CORS_ORIGIN || 'http://localhost:5173'),
   publicBaseUrl: process.env.PUBLIC_BASE_URL || `http://localhost:${process.env.PORT || 8080}`,
   apiKey: process.env.API_KEY || '',
+  jwtSecret:
+    process.env.JWT_SECRET ||
+    (process.env.NODE_ENV === 'production' ? '' : 'local-development-secret-change-me'),
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '12h',
+  allowRegistration: process.env.ALLOW_REGISTRATION !== 'false',
   maxUploadMb: toNumber(process.env.MAX_UPLOAD_MB, 25),
   awsRegion: process.env.AWS_REGION || 'us-east-1',
   osintS3Bucket: process.env.OSINT_S3_BUCKET || '',
@@ -30,4 +35,3 @@ export const env = {
   osintMongoLimit: toNumber(process.env.OSINT_MONGO_LIMIT, 500),
   ingestionPollMinutes: toNumber(process.env.INGESTION_POLL_MINUTES, 0)
 };
-

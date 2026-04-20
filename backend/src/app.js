@@ -7,6 +7,7 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import { env } from './config/env.js';
 import healthRoutes from './routes/healthRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 import intelligenceRoutes from './routes/intelligenceRoutes.js';
 import ingestRoutes from './routes/ingestRoutes.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
@@ -47,6 +48,7 @@ export const createApp = () => {
 
   app.use('/uploads', express.static(path.resolve('uploads'), { maxAge: '30d', immutable: true }));
   app.use('/api/health', healthRoutes);
+  app.use('/api/auth', authRoutes);
   app.use('/api/intelligence', intelligenceRoutes);
   app.use('/api/ingest', ingestRoutes);
 
@@ -55,4 +57,3 @@ export const createApp = () => {
 
   return app;
 };
-

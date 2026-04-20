@@ -42,6 +42,8 @@ A production-ready MERN geospatial intelligence dashboard for fusing OSINT, HUMI
 Frontend: http://localhost:5173  
 Backend API: http://localhost:8080/api
 
+Open the dashboard and register the first analyst account. The first registered user becomes `admin`; later registrations become `analyst`.
+
 ## Ingestion
 
 Manual uploads are available from the dashboard and support:
@@ -63,6 +65,9 @@ If `INGESTION_POLL_MINUTES` is set above `0`, the backend polls configured S3 an
 ## API Overview
 
 - `GET /api/health`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
 - `GET /api/intelligence`
 - `GET /api/intelligence/summary`
 - `GET /api/intelligence/:type/:id`
@@ -70,7 +75,7 @@ If `INGESTION_POLL_MINUTES` is set above `0`, the backend polls configured S3 an
 - `POST /api/ingest/s3`
 - `POST /api/ingest/mongodb`
 
-Write endpoints can be protected by setting `API_KEY` in the backend environment. When set, clients must pass `x-api-key`.
+Intelligence and ingestion endpoints require a Bearer token from `/api/auth/login`. Automated jobs can alternatively pass `x-api-key` when `API_KEY` is set.
 
 ## Data Schema
 
@@ -128,6 +133,8 @@ Use the CSV/JSON files directly in the dashboard upload panel or run `npm run se
 ## Production Notes
 
 - Use MongoDB Atlas with IP allowlisting or private networking.
-- Set `API_KEY` for write endpoints.
+- Set `API_KEY` if automated ingestion jobs need non-interactive API access.
+- Set a long random `JWT_SECRET` before deploying.
+- Set `ALLOW_REGISTRATION=false` after creating your production admin if you do not want open analyst self-registration.
 - Configure `CORS_ORIGIN` to your Vercel domain.
 - Store durable uploaded imagery in S3 or another object store for large production deployments; the included local storage works immediately on Railway/Render disks but should be replaced for high-volume retention.

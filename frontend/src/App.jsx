@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import Snackbar from '@mui/material/Snackbar';
 import Stack from '@mui/material/Stack';
@@ -11,9 +12,11 @@ import { IntelligenceMap } from './components/IntelligenceMap.jsx';
 import { MetadataInspector } from './components/MetadataInspector.jsx';
 import { SummaryCards } from './components/SummaryCards.jsx';
 import { UploadPanel } from './components/UploadPanel.jsx';
-import { useIntelligence } from './context/IntelligenceContext.jsx';
+import { LoginScreen } from './components/LoginScreen.jsx';
+import { useAuth } from './context/AuthContext.jsx';
+import { IntelligenceProvider, useIntelligence } from './context/IntelligenceContext.jsx';
 
-export default function App() {
+function Dashboard() {
   const { summary, error, clearError } = useIntelligence();
   const [uploadOpen, setUploadOpen] = useState(false);
 
@@ -45,5 +48,27 @@ export default function App() {
         </Alert>
       </Snackbar>
     </Box>
+  );
+}
+
+export default function App() {
+  const { loading, isAuthenticated } = useAuth();
+
+  if (loading) {
+    return (
+      <Box className="auth-loading">
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <LoginScreen />;
+  }
+
+  return (
+    <IntelligenceProvider>
+      <Dashboard />
+    </IntelligenceProvider>
   );
 }
